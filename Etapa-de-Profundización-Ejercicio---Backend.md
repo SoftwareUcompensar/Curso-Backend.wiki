@@ -454,17 +454,19 @@ la primera de las vistas del proyecto es la vista que permite ver el listado de 
 
 A continuación, se presenta el código correspondiente con comentarios para su explicación. 
 
-`      <!-- Lenguaje de expresión donde importamos librerías para java --> 
-<%@page import="java.util.Iterator"%> 
-<%@page import="java.util.List"%> 
-<!-- Lenguaje de expresión  donde importamos las clases del modelo clase producto y producto DAO --> 
-<%@page import="Modelo.ClaseProducto"%> 
-<%@page import="ModeloDAO.ClaseProductoDAO"%> 
-<!-- Lenguaje de expresión  donde se define la codificación UTF-8 para la pagina --> 
-<%@page contentType="text/html" pageEncoding="UTF-8"%> 
-<!DOCTYPE html> 
-<html> 
-    <head> 
+`
+         
+        
+        <%@page import="java.util.Iterator"%> 
+        <%@page import="java.util.List"%> 
+        <!-- Lenguaje de expresión  donde importamos las clases del modelo clase producto y producto DAO --> 
+        <%@page import="Modelo.ClaseProducto"%> 
+        <%@page import="ModeloDAO.ClaseProductoDAO"%> 
+        <!-- Lenguaje de expresión  donde se define la codificación UTF-8 para la pagina --> 
+        <%@page contentType="text/html" pageEncoding="UTF-8"%> 
+        <!DOCTYPE html> 
+        <html> 
+        <head> 
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
          
         <link href="css/bootstrap.css" rel="stylesheet" type="text/css"/> 
@@ -542,8 +544,172 @@ A continuación, se presenta el código correspondiente con comentarios para su 
 </html> 
 `
 
+Vista resultante con framework boostrap
+<br>
+![image](https://github.com/SoftwareUcompensar/Curso-Backend/assets/138696173/0e0b422f-cf59-471a-b1fc-7d1ee2579585)
 
 
+## Vista Agregar nuevo Producto: 
+
+la segunda de las vistas del proyecto es la que permite agregar un nuevo registro a la tabla productos y tiene un archivo con el nombre de NuevoProducto.jsp. A continuación, se presenta el código correspondiente con comentarios para su explicación. 
+
+`
+    <!-- Lenguaje de expresión donde se define la codificación UTF-8 para la página --> 
+    <%@page contentType="text/html" pageEncoding="UTF-8"%> 
+    <!DOCTYPE html> 
+    <html> 
+    <head> 
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+        <link href="css/bootstrap.css" rel="stylesheet" type="text/css"/> 
+        <title>Agregar Producto</title> 
+    </head> 
+    <body> 
+        <div> 
+           <ul class="nav"> 
+                <li class="nav-item"> 
+                <!--Link para llamar al controlador y enviar la acción correspondiente y ejecutar la lista de productos --> 
+                  <a class="nav-link active" href="Controlador?accion=listarProducto">Productos</a> 
+                </li> 
+                <li class="nav-item"> 
+                  <a class="nav-link" href="#">Clientes</a> <!--Link vista cliente no definido --> 
+                </li> 
+                <li class="nav-item"> 
+                  <a class="nav-link" href="#">Facturacion</a> <!--Link vista facturación no definido --> 
+                </li> 
+                <li class="nav-item"> 
+                  <a class="nav-link" href="#" tabindex="-1" aria-disabled="true">Informes</a> <!--Link vista informes no definido --> 
+                </li> 
+            </ul>  
+        </div> 
+        <div class="container"> 
+            <div class="col-lg-6"> 
+                <br> 
+                <h2 align="center">Agregar Nuevo Producto</h2> 
+                <br> 
+                <!-- Formulario con acción orientada al Controlador, pero sin asignar method  --> 
+                <!-- Por defecto el método es get  --> 
+                <form action="Controlador"> 
+                    <table class="table table-bordered"> 
+                        <tr> 
+                            <td><label>Codigo: </label></td> 
+                            <td><input class="form-control" type="text" name="txtCod"></td> 
+                        </tr> 
+                        <tr> 
+                            <td><label>Nombre: </label></td> 
+                            <td><input class="form-control" type="text" name="txtNom"></td> 
+                        </tr> 
+                        <tr> 
+                            <td><label>Valor: </label></td> 
+                            <td><input class="form-control" type="text" name="txtVlr"></td> 
+                        </tr> 
+                        <tr> 
+                            <td><label>Stock: </label></td> 
+                            <td><input class="form-control" type="text" name="txtStock"></td> 
+                        </tr> 
+                        <tr> 
+                            <th colspan="2"> 
+                                <!--Accion submit al controlador método get del formulario con acción agregar nuevo registro --> 
+                                <input class="btn btn-primary" type="submit" name="accion" value="Agregar"> 
+                                <!--Link para llamar al controlador y enviar la acción de llamada de la vista de Listar producto --> 
+                                <a class="btn btn-dark" href="Controlador?accion=listarProducto">Cancelar</a> 
+                            </th> 
+                        </tr> 
+                    </table> 
+                </form> 
+            </div> 
+        </div> 
+    </body> 
+</html> 
+`
+Vista resultante con framework boostrap. 
+<br>
+![image](https://github.com/SoftwareUcompensar/Curso-Backend/assets/138696173/888c6414-315e-45a3-b24a-9046329bca45)
+
+Vista Editar Producto: tercera y última vista del Front-end que permite editar un registro de la tabla productos y tiene un archivo con el nombre de EditarProducto.jsp. 
+
+Veamos el código que le corresponde a esta vista. La explicación está en los comentarios. 
+`
+    <!-- Lenguaje de expresión donde importamos las clases del modelo clase producto y producto DAO --> 
+    <%@page import="Modelo.ClaseProducto"%> 
+    <%@page import="ModeloDAO.ClaseProductoDAO"%> 
+    <!-- Lenguaje de expresión donde se define la codificación UTF-8 para la página --> 
+    <%@page contentType="text/html" pageEncoding="UTF-8"%> 
+    <!DOCTYPE html> 
+    <html> 
+    <head> 
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+        <link href="css/bootstrap.css" rel="stylesheet" type="text/css"/> 
+        <title>Editar Producto</title> 
+    </head> 
+    <body> 
+        <div> 
+           <ul class="nav"> 
+                <li class="nav-item"> 
+                <!--Link para llamar al controlador y enviar la acción correspondiente y ejecutar la lista de productos --> 
+                  <a class="nav-link active" href="Controlador?accion=listarProducto">Productos</a> 
+                </li> 
+                <li class="nav-item"> 
+                  <a class="nav-link" href="#">Clientes</a> <!--Link vista cliente no definido --> 
+                </li> 
+                <li class="nav-item"> 
+                  <a class="nav-link" href="#">Facturacion</a> <!--Link vista facturación no definido --> 
+                </li> 
+                <li class="nav-item"> 
+                  <a class="nav-link" href="#" tabindex="-1" aria-disabled="true">Informes</a> <!--Link vista informes no definido --> 
+                </li> 
+            </ul>  
+        </div> 
+        <div class="container"> 
+            <div class="col-lg-6"> 
+                <br> 
+                <!-- Inicio proceso list para buscar el producto específico a editar--> 
+                <!-- Lenguaje de expresión para buscar el registro para colocar datos en formulario  --> 
+               <% 
+                    ClaseProductoDAO dao=new ClaseProductoDAO(); 
+                    String codigo=(String)request.getAttribute("codprod"); 
+                    ClaseProducto p=(ClaseProducto)dao.list(codigo); 
+                %> 
+                <!-- Lenguaje de expresión Fin proceso list --> 
+                <h2 align="center">Editar Producto</h2> 
+                <br> 
+                <form action="Controlador"> 
+                    <table class="table table-bordered"> 
+                        <tr> 
+                            <td><label>Codigo: </label></td> 
+                            <!-- Lenguaje de expresión. value="<%=p.getxxxxx()%>" para colocar datos buscados --> 
+                            <td><input class="form-control" type="text" name="txtCod" value="<%=p.getCodigo()%>" readonly="readonly"></td> 
+                        </tr> 
+                        <tr> 
+                            <td><label>Nombre: </label></td> 
+                            <td><input class="form-control" type="text" name="txtNom" value="<%=p.getNombre()%>"></td> 
+                        </tr> 
+                        <tr> 
+                            <td><label>Valor: </label></td> 
+                            <td><input class="form-control" type="text" name="txtVlr" value="<%=p.getValor()%>"></td> 
+                        </tr> 
+                        <tr> 
+                            <td><label>Stock: </label></td> 
+                            <td><input class="form-control" type="text" name="txtStock" value="<%=p.getStock()%>"></td> 
+                        </tr> 
+                        <tr> 
+                            <th colspan="2"> 
+                                <!--Accion submit al controlador metodo get del formulario con acción actualizar registro --> 
+                                <input class="btn btn-primary" type="submit" name="accion" value="Actualizar"> 
+                                <!--Link para llamar al controlador y enviar la acción de llamada de la vista de Listar producto --> 
+                                <a class="btn btn-dark" href="Controlador?accion=listarProducto">Cancelar</a> 
+                            </th> 
+                        </tr> 
+                    </table> 
+                </form>  
+            </div> 
+        </div> 
+    </body> 
+    </html> 
+`
+
+
+Vista resultante con framework boostrap. 
+![image](https://github.com/SoftwareUcompensar/Curso-Backend/assets/138696173/10ffd852-3542-4001-91cd-a4db83c85125)
 
 
 
